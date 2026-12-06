@@ -22,8 +22,21 @@ tagged GA — see
 > **Distribution name.** The PyPI distribution is **`conduitio`** (the bare
 > `conduit` name was unavailable; `conduitio` is reserved via
 > `.github/workflows/reserve-conduitio.yml`). The *import package* is
-> `conduit`. `pip install conduitio`, then `import conduit.connector` /
-> `import conduit.client`.
+> `conduit`: `import conduit.connector` / `import conduit.client`.
+
+> **Not on PyPI yet.** Nothing has been published. `conduitio` on PyPI has one
+> release, `0.0.0`, an empty placeholder that reserves the name, so
+> `pip install conduitio` installs no usable code. Install from source until the
+> first release:
+>
+> ```shell
+> pip install "git+https://github.com/ConduitIO/conduit-connector-sdk-python.git"
+> # or, from a clone (editable, with the dev tools):
+> pip install -e ".[dev]"
+> ```
+>
+> Either gives version `0.1.0.dev0` (checked with a clean virtualenv: both
+> `conduit.connector` and `conduit.client` import).
 
 ## Quickstart — connector
 
@@ -117,6 +130,14 @@ A gRPC client/server implementation of `conduit-connector-protocol` v2
 idiomatic Python API: `async`/`await` connector methods (with sync-method
 auto-dispatch to a thread pool), `pydantic`-based config with automatic
 parameter introspection, and a `bytes | dict` OpenCDC record model.
+
+**Protocol v2 is deprecated.** Conduit v0.23 and later logs
+`connector.protocol_deprecated` when a standalone connector negotiates v2, and
+removes v2 no earlier than v0.24. This SDK has no protocol v3 release yet, so a
+Python connector cannot clear the warning today. Conduit does not remove v2
+before the Python SDK and the Kafka Connect wrapper move (Conduit v0.23.0
+release notes). See the
+[protocol versions](https://github.com/ConduitIO/conduit-connector-protocol#protocol-versions).
 
 - **Batching** (`sdk.batch.size` / `sdk.batch.delay`) is injected on every
   connector, matching the Go SDK's `DestinationWithBatch`/`SourceWithBatch`
